@@ -5,9 +5,7 @@ plugins {
 
 android {
     namespace = "com.example.componentkit"
-    compileSdk {
-        version = release(36)
-    }
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.example.componentkit"
@@ -38,17 +36,27 @@ android {
 }
 
 dependencies {
+    implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.runtime)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
-    implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     implementation("androidx.compose.material:material-icons-extended")
-    implementation("androidx.compose.ui:ui-text-google-fonts:1.7.0")
+    implementation(libs.androidx.compose.ui.text.google.fonts)
+
+    // Guardrail if any dependency still requests core 1.19.0+
+    constraints {
+        implementation("androidx.core:core:1.17.0") {
+            because("Requires compileSdk 37 and AGP 9.1.0 starting in 1.19.0")
+        }
+        implementation("androidx.core:core-ktx:1.17.0") {
+            because("Requires compileSdk 37 and AGP 9.1.0 starting in 1.19.0")
+        }
+    }
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
