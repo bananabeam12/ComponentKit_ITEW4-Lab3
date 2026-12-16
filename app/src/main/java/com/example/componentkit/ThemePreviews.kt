@@ -22,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import com.example.componentkit.ui.components.KitButton
 import com.example.componentkit.ui.components.KitButtonStyle
 import com.example.componentkit.ui.components.KitCard
+import com.example.componentkit.ui.components.KitSearchBar
 import com.example.componentkit.ui.components.KitTextField
 import com.example.componentkit.ui.components.Status
 import com.example.componentkit.ui.components.StatusChip
@@ -105,6 +106,30 @@ private fun KitCardPreview() {
                     Text(text = "Expanded details content placeholder.")
                 }
             )
+        }
+    }
+}
+
+@ThemePreviews
+@Composable
+private fun KitSearchBarPreview() {
+    AppTheme(dynamicColor = false) {
+        Surface {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                // Empty state (no clear icon)
+                KitSearchBar(
+                    value = "",
+                    onValueChange = {}
+                )
+                // Active state (clear icon visible)
+                KitSearchBar(
+                    value = "Jetpack Compose",
+                    onValueChange = {}
+                )
+            }
         }
     }
 }
